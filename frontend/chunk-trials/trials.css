@@ -12,3 +12,12 @@ button { background: #164d3b; color: white; cursor: pointer; }
 button:disabled { background: #52615d; cursor: default; }
 ul { margin: .5rem 0 0; }
 output { font-weight: 600; }
+.grant-row { border-top: 1px solid #d5e2db; padding: .6rem 0; }
+.row-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin: .35rem 0; }
+.row-actions button { background: #2f6a55; }
+.history-block { margin-top: .75rem; padding-top: .5rem; border-top: 1px dashed #b9cec4; }
+.qualification-line { font-weight: 600; }
+.material-line { margin: .25rem 0; }
+.muted { color: #5b6d66; font-size: .92rem; }
+#receipt-list li { margin: .4rem 0; }
+#grant-list, #claim-list { margin-top: .75rem; }

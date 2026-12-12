@@ -28,6 +28,11 @@
               <option value="detail">完整复核</option>
             </select>
           </label>
+          <label>交班复核资格
+            <select name="grant" id="trial-grant">
+              <option value="">不指定（仅试测格式）</option>
+            </select>
+          </label>
           <button type="submit">开始试测</button>
         </form>
         <p id="trial-status" role="status"></p>
@@ -37,11 +42,41 @@
         <h2 id="receipts-title">签发试测回执</h2>
         <form id="acceptance">
           <label>本地试测 <select name="run" required></select></label>
+          <label>交班编号 <input name="registration" required maxlength="48" value="HO-1001"></label>
+          <label>签发人 <select name="signer" id="signer"><option value="">按当前双语资格</option></select></label>
+          <label>签发依据 <select name="claim" id="snapshot-claim"><option value="">当前双语领取</option></select></label>
           <label>传输预算（字节） <input name="limit" type="number" min="0" max="10000000" required value="24000"></label>
           <button type="submit">签发回执</button>
         </form>
         <p id="acceptance-status" role="status"></p>
         <button id="export" type="button" disabled>下载试测回执</button>
+        <ul id="receipt-list" aria-label="已签发回执与当前双语资格"></ul>
+        <h3>核对已下载回执</h3>
+        <form id="verify-form">
+          <label>回执文件 <input id="verify-file" name="file" type="file" accept="application/json,.json" required></label>
+          <button type="submit">核对回执是否仍有效</button>
+        </form>
+        <p id="verify-status" role="status"></p>
+        <ul id="verify-result"></ul>
+      </section>
+      <section aria-labelledby="handover-title">
+        <h2 id="handover-title">交班复核分派</h2>
+        <p>按交班回执的编号授予复核范围。仅中文核对只取中文分包；双语发布才可取英文分包。</p>
+        <form id="grant-form">
+          <label>交班回执 <select name="receipt" id="grant-receipt" required></select></label>
+          <label>复核人 <input name="reviewer" required maxlength="48" placeholder="复核人姓名"></label>
+          <label>复核范围
+            <select name="scope">
+              <option value="zh">仅中文核对</option>
+              <option value="bilingual">双语发布</option>
+            </select>
+          </label>
+          <button type="submit">授予复核范围</button>
+        </form>
+        <p id="grant-status" role="status"></p>
+        <div id="grant-list" aria-live="polite"></div>
+        <h3>领取与材料版本</h3>
+        <div id="claim-list" aria-live="polite"></div>
       </section>
     </main>
     <script type="module" src="./chunk-trials/main.js"></script>
